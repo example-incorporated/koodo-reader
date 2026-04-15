@@ -259,10 +259,6 @@ class TextToSpeech extends React.Component<
     }
 
     if (engine === "official-ai-voice-plugin") {
-      if (!this.props.isAuthed) {
-        toast(this.props.t("Please upgrade to Pro to use this feature"));
-        return;
-      }
       await fetchUserInfo();
     }
 
@@ -442,12 +438,6 @@ class TextToSpeech extends React.Component<
     if (!this.state.isAudioOn || this.nodeList.length === 0) return;
 
     const currentIndex = this.state.currentIndex;
-
-    // 鉴权检查（AI 语音）
-    if (newVoiceEngine === "official-ai-voice-plugin" && !this.props.isAuthed) {
-      toast(this.props.t("Please upgrade to Pro to use this feature"));
-      return;
-    }
 
     // 停止系统语音
     window.speechSynthesis && window.speechSynthesis.cancel();
@@ -1195,14 +1185,6 @@ class TextToSpeech extends React.Component<
           <span
             className="single-control-switch"
             onClick={() => {
-              if (!this.props.isAuthed) {
-                toast(
-                  this.props.t("Please upgrade to Pro to use this feature")
-                );
-                this.props.handleSetting(true);
-                this.props.handleSettingMode("account");
-                return;
-              }
               this.handleMultiRoleToggle(!this.state.multiRoleEnabled);
             }}
             style={this.state.multiRoleEnabled ? {} : { opacity: 0.6 }}
