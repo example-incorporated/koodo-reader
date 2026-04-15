@@ -117,19 +117,6 @@ class ConvertDialog extends React.Component<
                     name=""
                     className="lang-setting-dropdown"
                     onChange={(event) => {
-                      if (
-                        event.target.value === "official-ai-ocr" &&
-                        !this.props.isAuthed
-                      ) {
-                        toast(
-                          this.props.t(
-                            "Please upgrade to Pro to use this feature"
-                          )
-                        );
-                        this.props.handleSetting(true);
-                        this.props.handleSettingMode("account");
-                        return;
-                      }
                       ConfigService.setReaderConfig(
                         "ocrEngine",
                         event.target.value
